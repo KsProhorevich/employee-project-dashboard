@@ -1,38 +1,109 @@
 # Employee & Project Dashboard
 
-A browser-only management dashboard for employees, projects, capacity assignments, vacations, and monthly financial projections. Data is stored per calendar month (snapshot) in **localStorage** under the key `monthlyData`.
+Employee & Project Dashboard is a browser-based management application for tracking employees, projects, assignments, vacation availability, and monthly financial performance.
 
-## Features
+The application follows a **monthly snapshot architecture**, where each calendar period stores an independent copy of employees and projects in `localStorage`, allowing managers to plan, compare, and forecast staffing utilization across different months.
 
-- Monthly snapshots (`YYYY-M`): independent data per month/year
-- Projects and Employees tables with sorting, filtering, and filter chips
-- CRUD for projects and employees, inline edit for employee position and salary
-- Assignment pop-up (capacity 0–1.5, fit 0–1) with viewport-aware positioning and scroll/resize updates
-- Vacation calendar with working-days math and formatted vacation ranges
-- Seed Data: clone another month into the current one (vacations cleared on seed)
-- Financials: effective capacity (`capacity × fit × vacationCoefficient`), revenue, cost (`salary × max(0.5, capacity)`), bench at `0.5 × salary`, project and portfolio totals
+---
 
-## Tech stack
+## Main Features
 
-- Vanilla **HTML**, **CSS**, and **JavaScript** (no React/Vue/jQuery/npm required)
+* Independent monthly snapshots stored under `monthlyData`
+* Employees and Projects management (create, edit, delete)
+* Flexible employee-to-project assignment system
+* Capacity allocation from `0.0` to `1.5`
+* Project fit coefficient support from `0.0` to `1.0`
+* Vacation calendar with automatic working day recalculation
+* Revenue, cost, bench payment, and estimated income projections
+* Seed Data functionality for copying previous months into a new planning period
+* Sorting, filtering, and quick navigation between Projects and Employees views
+* Responsive popups and viewport-aware assignment dialogs
+* Persistent browser storage without backend dependencies
 
-## How to run locally
+---
 
-Open `index.html` in a modern browser (Chrome, Edge, Firefox), or serve the folder with any static HTTP server.
+## Financial Logic Implemented
 
-Example with Python:
+The dashboard automatically calculates:
+
+* **Effective Capacity** = `assignedCapacity × fit × vacationCoefficient`
+* **Employee Cost** = `salary × max(0.5, assignedCapacity)`
+* **Bench Cost** = `salary × 0.5`
+* **Project Revenue** based on proportional effective capacity usage
+* **Project Estimated Income** = `revenue - total employee costs`
+* **Portfolio Total Estimated Income** including unassigned employee bench payments
+
+---
+
+## Tech Stack
+
+* HTML5
+* CSS3
+* Vanilla JavaScript (ES6)
+* Browser localStorage API
+
+No external frameworks or libraries are used.
+
+---
+
+## Project Structure
 
 ```bash
-python -m http.server 8080
+employee-project-dashboard/
+│
+├── index.html
+├── style.css
+├── app.js
+├── ui.js
+├── calculations.js
+├── storage.js
+├── data.js
+└── README.md
 ```
 
-Then visit `http://localhost:8080`.
+---
 
-## Persistence
+## Running the Application Locally
 
-If nothing is saved yet, sample data from `data.js` is written to localStorage automatically. Clearing site data resets the app to that sample on next load.
+Running the Application Locally
 
-## Implementation notes
+Download the repository and open index.html in any modern browser.
 
-- A second overlay (`modal-front`) is used for the unassign confirmation so the main detail dialogs stay open underneath.
-- Employee name fields validate with Unicode letters (`\p{L}`) so Cyrillic Latin names both work where supported.
+No package installation or backend server is required.
+
+## Data Persistence
+
+All application data is automatically stored in browser `localStorage` under the key:
+
+```bash
+monthlyData
+```
+
+Stored structure:
+
+```bash
+{
+  "YYYY-M": {
+    employees: [],
+    projects: []
+  }
+}
+```
+
+If no saved data exists, the application initializes with sample demo data from `data.js`.
+
+---
+
+## Deployment
+
+The project is designed for static hosting and can be deployed directly to GitHub Pages.
+
+---
+
+## Special Implementation Notes
+
+* Monthly periods are fully independent snapshots
+* Vacation days are month-specific and cleared during Seed Data cloning
+* Assignment popups automatically reposition on window scroll and resize
+* Financial calculations update in real time after every modification
+* No backend server is required
