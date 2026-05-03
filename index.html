@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee &amp; Project Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar__header">
+            <button type="button" id="sidebar-toggle" class="icon-btn" title="Toggle sidebar">☰</button>
+            <div class="sidebar__brand">Dashboard</div>
+        </div>
+        <div class="sidebar__section">
+            <label class="field-label">Month</label>
+            <select id="month-select" class="select"></select>
+        </div>
+        <div class="sidebar__section">
+            <label class="field-label">Year</label>
+            <select id="year-select" class="select"></select>
+        </div>
+        <nav class="sidebar__nav">
+            <button type="button" id="tab-projects" class="nav-tab is-active">Projects</button>
+            <button type="button" id="tab-employees" class="nav-tab">Employees</button>
+        </nav>
+        <div class="sidebar__footer">
+            <button type="button" id="seed-data-btn" class="btn btn--secondary btn--full">Seed Data</button>
+        </div>
+    </aside>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <main class="main" id="main">
+        <header class="toolbar">
+            <button type="button" id="sidebar-open" class="icon-btn sidebar-open" hidden title="Open sidebar">☰</button>
+            <div class="toolbar__titles">
+                <h1 id="toolbar-title">Employee &amp; Project Dashboard</h1>
+                <p id="period-label" class="toolbar__period"></p>
+            </div>
+            <div class="toolbar__actions">
+                <button type="button" id="add-primary-btn" class="btn btn--primary">Add Project</button>
+            </div>
+        </header>
+
+        <section id="view-projects" class="view">
+            <div id="project-filter-chips" class="filter-chips"></div>
+            <div class="table-wrap">
+                <table class="data-table" id="projects-table">
+                    <thead></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div id="projects-total-income" class="total-income"></div>
+        </section>
+
+        <section id="view-employees" class="view is-hidden">
+            <div id="employee-filter-chips" class="filter-chips"></div>
+            <div class="table-wrap">
+                <table class="data-table" id="employees-table">
+                    <thead></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="slide-overlay" class="slide-overlay" hidden></div>
+    <aside id="slide-panel" class="slide-panel" aria-hidden="true">
+        <div class="slide-panel__header">
+            <h2 id="slide-panel-title">Form</h2>
+            <button type="button" class="icon-btn" id="slide-panel-close" title="Close">×</button>
+        </div>
+        <div id="slide-panel-body" class="slide-panel__body"></div>
+    </aside>
+
+    <div id="modal-backdrop" class="modal-backdrop" hidden></div>
+    <div id="modal-center" class="modal modal--center" hidden role="dialog" aria-modal="true"></div>
+
+    <div id="modal-front-backdrop" class="modal-backdrop modal-front-backdrop" hidden></div>
+    <div id="modal-front" class="modal modal--center modal-front" hidden role="dialog" aria-modal="true"></div>
+
+    <div id="assign-backdrop" class="modal-backdrop assign-backdrop" hidden></div>
+    <div id="assign-popup" class="assign-popup" hidden role="dialog" aria-modal="true"></div>
+
+    <div id="filter-popup-backdrop" class="filter-popup-backdrop" hidden></div>
+    <div id="filter-popup" class="filter-popup" hidden></div>
+
+    <div id="action-menu-backdrop" class="action-menu-backdrop" hidden></div>
+    
+
+    <script src="data.js"></script>
+    <script src="storage.js"></script>
+    <script src="calculations.js"></script>
+    <script src="app.js"></script>
+    <script src="ui.js"></script>
+</body>
+</html>
